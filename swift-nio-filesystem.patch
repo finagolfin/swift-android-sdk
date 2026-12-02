@@ -11,25 +11,6 @@ index 3dc51872..49aeeeca 100644
              // When opening in this mode we can more "atomically" create the file, that is, by not
              // leaving the user with a half written file should e.g. the system crash or throw an
              // error while writing. On non-Android Linux we do this by opening the directory for
-From bc323a35fd282296a687d19a795af70c6adead46
-Date: Sat, 28 Nov 2026 08:20:31
-Subject: [PATCH] Disable a new Duration test that doesn't compile for 32-bit
- platforms like Android armv7
-
-diff --git a/Tests/NIOCoreTests/TimeAmount+DurationTests.swift b/Tests/NIOCoreTests/TimeAmount+DurationTests.swift
-index 9b5cce58a4..6a09bb9118 100644
---- a/Tests/NIOCoreTests/TimeAmount+DurationTests.swift
-+++ b/Tests/NIOCoreTests/TimeAmount+DurationTests.swift
-@@ -75,6 +75,9 @@ class TimeAmountDurationTests: XCTestCase {
-         guard #available(macOS 13, iOS 16, tvOS 16, watchOS 9, *) else {
-             throw XCTSkip("Required API is not available for this test.")
-         }
-+        #if arch(arm) || arch(i386) || arch(arm64_32) || arch(wasm32)
-+        throw XCTSkip("Large integer literals don't compile on 32-bit platforms.")
-+        #endif
-         XCTAssertEqual(
-             TimeAmount(Duration.nanoseconds(Int64.min)),
-             .nanoseconds(Int64.min)
 diff --git a/Tests/NIOFSIntegrationTests/BufferedReaderTests.swift b/Tests/NIOFSIntegrationTests/BufferedReaderTests.swift
 index 8404e159..151fccc1 100644
 --- a/Tests/NIOFSIntegrationTests/BufferedReaderTests.swift
