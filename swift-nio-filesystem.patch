@@ -72,7 +72,7 @@ index f24736a7..310d9691 100644
 --- a/Tests/NIOFSIntegrationTests/FileSystemTests.swift
 +++ b/Tests/NIOFSIntegrationTests/FileSystemTests.swift
 @@ -19,9 +19,8 @@ import NIOCore
- import XCTest
+ @_spi(Testing) @testable import NIOFS
  
  extension NIOFilePath {
 -    static let testData = NIOFilePath(
