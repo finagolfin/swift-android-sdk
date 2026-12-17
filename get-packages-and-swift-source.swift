@@ -220,7 +220,6 @@ if !fmd.fileExists(atPath: sdkPath) {
   try fmd.removeItem(atPath: sdkPath.appendingPathComponent("usr/bin/xml2-config"))
   try fmd.removeItem(atPath: sdkPath.appendingPathComponent("usr/share/man"))
   try fmd.removeItem(atPath: sdkPath.appendingPathComponent("usr/lib/ossl-modules"))
-  try fmd.removeItem(atPath: sdkPath.appendingPathComponent("usr/lib/engines-3"))
   try fmd.removeItem(atPath: sdkPath.appendingPathComponent("usr/etc"))
 }
 
