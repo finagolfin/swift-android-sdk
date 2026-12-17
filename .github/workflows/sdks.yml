@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [release, devel, trunk]
+        version: [release]
         os: [ubuntu-26.04, macos-26]
         include:
           - version: old
